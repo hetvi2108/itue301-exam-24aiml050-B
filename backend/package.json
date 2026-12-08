@@ -1,0 +1,23 @@
+{
+  "name": "medislot-backend",
+  "version": "1.0.0",
+  "description": "MediSlot Backend - Clinic Appointment Booking System",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["medislot", "appointments", "clinic", "booking"],
+  "author": "24AIML050",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "node-cache": "^5.1.2"
+  }
+}

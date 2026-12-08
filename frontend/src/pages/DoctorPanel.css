@@ -1,0 +1,55 @@
+/* DoctorPanel Styles */
+.doctor-panel {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.panel-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f5f7fa;
+  border-radius: 8px;
+  border-left: 4px solid #00897b;
+}
+
+.panel-section h3 {
+  color: #00897b;
+  margin-bottom: 1rem;
+}
+
+.status-workflow {
+  list-style: none;
+  padding: 0;
+}
+
+.status-workflow li {
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  background: white;
+  border-radius: 4px;
+  border-left: 3px solid #0066cc;
+  font-weight: 500;
+}
+
+.features-list {
+  list-style: none;
+  padding: 0;
+}
+
+.features-list li {
+  padding: 0.5rem 0;
+  font-size: 1.05rem;
+}
+
+.info-box {
+  background: #e3f2fd;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 2rem;
+  border-left: 4px solid #0066cc;
+}
+
+.info-box p {
+  margin: 0;
+  color: #424242;
+}

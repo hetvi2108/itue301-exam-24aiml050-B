@@ -1,0 +1,35 @@
+/* BookAppointmentPage Styles */
+.doctor-info {
+  background: #e3f2fd;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #0066cc;
+}
+
+.doctor-info p {
+  margin: 0.25rem 0;
+  color: #424242;
+}
+
+.fee-display {
+  background: linear-gradient(135deg, #00897b 0%, #00695c 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 12px rgba(0, 137, 123, 0.3);
+}
+
+.fee-display h3 {
+  font-size: 1.75rem;
+  margin: 0;
+  color: white;
+}
+
+.fee-note {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}

@@ -2,6 +2,7 @@ import express from 'express';
 import {
   createAppointment,
   getMyAppointments,
+  getAllAppointments,
   cancelAppointment,
   updateAppointmentStatus
 } from '../controllers/appointmentController.js';
@@ -16,6 +17,9 @@ router.post('/', authGuard, validateAppointment, createAppointment);
 
 // GET /api/v1/appointments/my - Patient
 router.get('/my', authGuard, getMyAppointments);
+
+// GET /api/v1/appointments/all - Doctor only
+router.get('/all', authGuard, authorize('doctor'), getAllAppointments);
 
 // PATCH /api/v1/appointments/:id/cancel - Owner only
 router.patch('/:id/cancel', authGuard, cancelAppointment);

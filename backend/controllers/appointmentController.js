@@ -121,6 +121,28 @@ export const getMyAppointments = async (req, res, next) => {
 };
 
 /**
+ * Get all appointments (for doctors)
+ * GET /api/v1/appointments/all
+ * Doctor access only
+ */
+export const getAllAppointments = async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find()
+      .populate('doctorId', 'name specialization')
+      .populate('patientId', 'name phone')
+      .sort({ date: -1, timeSlot: 1 });
+
+    res.status(200).json({
+      success: true,
+      count: appointments.length,
+      appointments
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * Cancel appointment
  * PATCH /api/v1/appointments/:id/cancel
  * Owner only

@@ -21,8 +21,8 @@ const DoctorPanel = () => {
     setLoading(true);
     setError('');
     try {
-      // For Option 1: Get all appointments in the system
-      const response = await api.get('/appointments/my');
+      // Doctor endpoint: Get ALL appointments in the system
+      const response = await api.get('/appointments/all');
       setAppointments(response.data.appointments || []);
     } catch (err) {
       setError('Failed to load appointments');

@@ -18,8 +18,11 @@ const NavBar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
-          <span className="brand-icon">⚕</span>
-          MediSlot
+          <span className="brand-icon">⚕️</span>
+          <div className="brand-text">
+            <span className="brand-name">MediSlot</span>
+            <span className="brand-tagline">HEALTHCARE CLINIC</span>
+          </div>
         </Link>
 
         {user && (
@@ -29,16 +32,16 @@ const NavBar = () => {
             </span>
 
             <Link to="/book" className="navbar-link">
-              Book Appointment
+              📅 Book Appointment
             </Link>
 
             <Link to="/my-appointments" className="navbar-link">
-              My Appointments
+              📋 My Appointments
             </Link>
 
             {role === 'doctor' && (
               <Link to="/doctor" className="navbar-link">
-                Doctor Panel
+                👨‍⚕️ Doctor Panel
               </Link>
             )}
 

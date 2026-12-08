@@ -1,15 +1,18 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import NavBar from './components/NavBar';
 import LoginPage from './pages/LoginPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
-import DoctorPanel from './pages/DoctorPanel';
+
+// Lazy load DoctorPanel for performance optimization
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 /**
  * Main App component with routing configuration
- * Note: DoctorPanel will be converted to lazy loading in Phase 5
+ * DoctorPanel is lazy loaded to reduce initial bundle size
  */
 function AppRoutes() {
   const { user } = useAuth();
@@ -40,12 +43,14 @@ function AppRoutes() {
           }
         />
 
-        {/* Doctor-only Route */}
+        {/* Doctor-only Route - Lazy Loaded with Suspense */}
         <Route
           path="/doctor"
           element={
             <ProtectedRoute allowedRole="doctor">
-              <DoctorPanel />
+              <Suspense fallback={<div className="loading"><div className="spinner"></div>Loading doctor tools...</div>}>
+                <DoctorPanel />
+              </Suspense>
             </ProtectedRoute>
           }
         />

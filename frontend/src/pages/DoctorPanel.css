@@ -1,55 +1,268 @@
-/* DoctorPanel Styles */
+/* Modern Doctor Panel Styles */
 .doctor-panel {
-  max-width: 900px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
-.panel-section {
-  margin: 2rem 0;
-  padding: 1.5rem;
-  background: #f5f7fa;
-  border-radius: 8px;
-  border-left: 4px solid #00897b;
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--grey-200);
 }
 
-.panel-section h3 {
-  color: #00897b;
-  margin-bottom: 1rem;
+.panel-header h1 {
+  margin-bottom: 0.5rem;
 }
 
-.status-workflow {
-  list-style: none;
-  padding: 0;
+.panel-stats {
+  display: flex;
+  gap: 1.5rem;
 }
 
-.status-workflow li {
-  padding: 0.75rem;
-  margin: 0.5rem 0;
-  background: white;
-  border-radius: 4px;
-  border-left: 3px solid #0066cc;
+.stat-card {
+  background: var(--white);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  border: 2px solid var(--grey-100);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-teal);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--grey-600);
   font-weight: 500;
 }
 
-.features-list {
-  list-style: none;
-  padding: 0;
+.panel-filters {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-.features-list li {
-  padding: 0.5rem 0;
-  font-size: 1.05rem;
-}
-
-.info-box {
-  background: #e3f2fd;
-  padding: 1rem;
-  border-radius: 6px;
-  margin-top: 2rem;
-  border-left: 4px solid #0066cc;
-}
-
-.info-box p {
+.panel-filters label {
+  font-weight: 600;
+  color: var(--grey-700);
   margin: 0;
-  color: #424242;
+}
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.appointment-card-doctor {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--grey-100);
+  transition: all 0.3s ease;
+}
+
+.appointment-card-doctor:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--primary-teal-light);
+}
+
+.card-header-doctor {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--grey-100);
+}
+
+.card-header-doctor h3 {
+  font-size: 1.125rem;
+  color: var(--primary-teal);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.patient-name {
+  color: var(--grey-600);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.patient-name strong {
+  color: var(--grey-900);
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.025em;
+}
+
+/* Status Colors */
+.status-blue {
+  background: rgba(56, 189, 248, 0.15);
+  color: #0369A1;
+}
+
+.status-teal {
+  background: rgba(20, 184, 166, 0.15);
+  color: #0D9488;
+}
+
+.status-orange {
+  background: rgba(251, 146, 60, 0.15);
+  color: #C2410C;
+}
+
+.status-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+}
+
+.status-grey {
+  background: rgba(107, 114, 128, 0.15);
+  color: #4B5563;
+}
+
+.card-details-doctor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.detail-row .label {
+  font-weight: 500;
+  color: var(--grey-600);
+  font-size: 0.95rem;
+}
+
+.detail-row .value {
+  font-weight: 600;
+  color: var(--grey-900);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.video-badge {
+  background: var(--accent-orange);
+  color: var(--white);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.card-actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--grey-100);
+}
+
+.completed-badge,
+.cancelled-badge {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.completed-badge {
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
+}
+
+.cancelled-badge {
+  background: rgba(107, 114, 128, 0.1);
+  color: #4B5563;
+}
+
+.panel-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  color: var(--grey-600);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .panel-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    min-width: 100px;
+    padding: 1rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .panel-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel-filters select {
+    max-width: 100% !important;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
 }
